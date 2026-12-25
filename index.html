@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premise Lens</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><b aria-hidden="true">∴</b><div><h1>Premise Lens</h1><p class="muted">推导依赖图 · 条件撤回与重算</p></div></div>
+  <div class="row"><label class="file">导入推导<input id="upload" type="file" accept=".json" hidden></label><button id="save">保存工程</button><button id="report" class="primary">导出推导笔记</button></div>
+</header>
+<div id="error" role="alert"></div>
+<div class="grid">
+<div class="stack">
+<aside>
+  <h2>选择推导</h2>
+  <div class="row"><button id="amp">反相放大器</button><button id="alt">分压器 · 两条依据</button></div>
+  <div id="controls"></div>
+  <div class="muted" id="tip"></div>
+</aside>
+<aside id="numbers">
+  <h2>电路参数</h2>
+  <div class="fields" id="fields"></div>
+  <div class="row"><button id="ideal">理想极限</button><button id="finite">有限增益</button><button id="limited">限幅示例</button></div>
+  <small>增益开关和偏置开关优先于输入值。输出限幅为正负对称。</small>
+</aside>
+<details>
+  <summary>自定义推导图 · JSON</summary>
+  <p class="muted">加载分压器可获得通用模板。每个 requires 内层数组表示同时需要的条件或步骤，外层各组满足一条就有效。[[]] 表示基本关系。编辑后先应用，再使用其它控件。</p>
+  <textarea id="source" rows="18" spellcheck="false" aria-label="推导 JSON"></textarea>
+  <button id="apply">验证并应用</button>
+</details>
+</div>
+<div class="stack">
+<section id="stage">
+  <div class="bar"><h2 id="title"></h2><button id="snapshot">下载依赖图</button></div>
+  <div class="view" id="graph"></div>
+  <div class="bar muted"><span>圆角框为条件，方框为步骤。点击节点回看所有依据。</span><span>实线通过 · 虚线缺依据</span></div>
+  <div class="notice" id="result" aria-live="polite"></div>
+  <div id="detail"></div>
+  <div id="metrics"></div>
+</section>
+<section>
+  <div class="bar"><h2>逐步检查</h2><small>按讲义顺序 · 最少需补的条件</small></div>
+  <div id="steps"></div>
+</section>
+<section id="physics">
+  <h2>电路与独立复算</h2>
+  <svg viewBox="0 0 600 210" role="img" aria-label="反相放大器，正输入接地，输入电阻接反相端，反馈电阻接输出端">
+    <g stroke="#18393b" stroke-width="3" fill="none" stroke-linejoin="round">
+      <path d="M62 104H114v-10h71v20h-71v-10M185 104H291M230 104V39H305v-10h71v20h-71v-10M376 39H479V131H533"/>
+      <path d="M291 74V188L426 131Z" fill="#e2f2eb"/>
+      <path d="M426 131H486M291 158H230V182m-15 0h30m-25 6h20m-14 6h8"/>
+      <circle cx="230" cy="104" r="4" fill="#18393b"/><circle cx="479" cy="131" r="4" fill="#18393b"/>
+    </g>
+    <g font-size="19" fill="#18393b"><text x="35" y="110">Vᵢ</text><text x="138" y="80">Rᵢ</text><text x="330" y="21">R𝒇</text><text x="202" y="88">V₋</text>
+      <text x="300" y="111">−</text><text x="300" y="164">+</text><text x="345" y="138">A</text><text x="540" y="137">Vₒ</text></g>
+  </svg>
+  <p>设 g = R𝒇 / Rᵢ，Iᵦ 正方向流入反相端。先求未限幅输出 V* = (R𝒇 Iᵦ − g Vᵢ) / [1 + (1 + g) / A]，无限增益时分母取 1。</p>
+  <p>将 V* 限制在指定输出范围后，用 V₋ = (g Vᵢ + Vₒ − R𝒇 Iᵦ) / (1 + g) 重新计算求和点。</p>
+  <p id="balance" class="notice ok"></p>
+</section>
+</div>
+</div>
+<footer>逻辑来自作者标注。缺少依据不等于等式必定错误。自定义公式仅作为文字展示，程序不会自动推断物理定律或证明代数恒等式。</footer>
+</main>
+<script src="model.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body></html>

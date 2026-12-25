@@ -1,0 +1,66 @@
+{
+  "title": "空载分压公式",
+  "type": "custom",
+  "assumptions": [
+    {
+      "id": "D",
+      "label": "输出测量端已断开",
+      "on": false
+    },
+    {
+      "id": "Z",
+      "label": "测量端输入阻抗无限大",
+      "on": true
+    },
+    {
+      "id": "P",
+      "label": "两电阻均为有限正值",
+      "on": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "I",
+      "formula": "Iₗ = 0",
+      "note": "端口断开或接理想电压表，测量支路都不取电流。",
+      "requires": [
+        [
+          "D"
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "id": "K",
+      "formula": "I₁ = I₂ + Iₗ",
+      "note": "节点电流守恒。",
+      "requires": [
+        []
+      ]
+    },
+    {
+      "id": "S",
+      "formula": "I₁ = I₂",
+      "note": "代入零负载电流。",
+      "requires": [
+        [
+          "I",
+          "K"
+        ]
+      ]
+    },
+    {
+      "id": "V",
+      "formula": "Vₒ = Vᵢ R₂ / (R₁ + R₂)",
+      "note": "串联电流相等且分母非零。",
+      "requires": [
+        [
+          "P",
+          "S"
+        ]
+      ]
+    }
+  ]
+}
