@@ -1,0 +1,26 @@
+:root{--bg:#132339;--fg:#f6f3e9;--muted:#b3c1d2;--panel:#192c45;--border:#354a63;--accent:#ffd263;--hot:#ff916e}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,27vw,475px);gap:2.3vw;padding:25px 0;height:calc(100vh - 147px);min-height:555px}
+section,aside{display:flex;flex-direction:column;min-width:0;min-height:0;gap:18px}h1{font:clamp(27px,2.8vw,44px)/1.5 "Songti SC","SimSun",serif;overflow-wrap:anywhere}
+aside{border-left:1px solid var(--border);padding-left:2vw;overflow:auto}
+#diagram{flex:1;min-height:0;overflow:auto}#diagram svg{width:100%;height:100%;min-width:var(--w);min-height:var(--h);font-family:Georgia,"Microsoft YaHei UI",serif}
+.beam{animation:light 4s linear infinite}@keyframes light{to{stroke-dashoffset:-176}}
+#diagram g[role=button]:hover circle{stroke-width:3px}
+#conditions{border-top:1px solid var(--border);padding-top:15px;gap:14px}
+#conditions button{border:0;display:flex;align-items:center;gap:9px;padding:4px 8px;overflow-wrap:anywhere}
+i{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:28px;border:1px solid currentColor;font:italic 17px Georgia}.yes i{background:var(--accent);color:var(--bg)}.no i{color:var(--hot)}
+#info{overflow-wrap:anywhere}#info h2{font:clamp(22px,2vw,33px)/1.45 Georgia,serif;margin:10px 0}
+#info p{margin-bottom:12px}.basis{margin:7px 0}.basis small:first-child{min-width:28px}.basis button{font:17px Georgia;min-width:38px;padding:6px}.bottom{margin-top:17px}.repair{margin:12px 0}
+#params{border-top:1px solid var(--border);padding:16px 0;display:flex;flex-direction:column;gap:10px;min-height:160px;flex:1}
+.list{overflow:auto;display:flex;flex-direction:column;gap:4px}.list button{display:flex;align-items:center;gap:16px;text-align:left;font:17px Georgia;padding:11px 8px;border-color:transparent}.list button span:nth-child(2){flex:1;overflow-wrap:anywhere}.list button span:first-child{font-style:italic;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}label{font-size:13px;color:var(--muted);display:grid}label input{color:var(--fg);width:100%;font:16px var(--mono);padding:6px}input:disabled{opacity:.36}
+footer{border-top:1px solid var(--border);padding:15px 0}
+@media(max-width:1030px){main{height:auto;display:block}#diagram{flex:none;height:440px}aside{padding:20px 0;border:0}.list{max-height:400px}}
+@media(max-height:720px){main{padding:14px 0}aside,section{gap:10px}#params{padding-top:10px}#info h2{margin:6px 0}}
+#magnify{display:none}
+@media(max-width:720px){
+ #magnify{display:inline-block;align-self:center}
+ #plot.expanded{touch-action:pan-x pan-y}
+ #plot.expanded [data-edge]{touch-action:none}
+ section #tree:not(.expanded),section #board:not(.expanded),section #plot:not(.expanded),section #diagram:not(.expanded),section #stream:not(.expanded){height:clamp(200px,66vw,404px)}
+ section #tree:not(.expanded) svg,section #board:not(.expanded) svg,section #plot:not(.expanded) svg,section #diagram:not(.expanded) svg,section #stream:not(.expanded) svg{min-width:0;min-height:0}
+}

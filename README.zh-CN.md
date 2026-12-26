@@ -1,5 +1,7 @@
 # Premise Lens · 推导依赖图
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。关闭理想电压表假设，比较两种最小修复方案。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)
 
 ![premise-lens in the browser](docs/preview.jpg)

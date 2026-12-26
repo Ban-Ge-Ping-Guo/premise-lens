@@ -1,5 +1,7 @@
 # Premise Lens
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Disable the ideal voltmeter assumption and compare the two minimal repairs. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文说明](README.zh-CN.md)
 
 ![premise-lens in the browser](docs/preview.jpg)
